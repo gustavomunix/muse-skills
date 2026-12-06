@@ -65,15 +65,14 @@ echo "exit=$?"
 
 A headless run cannot answer approval prompts, so pick the posture before starting. Do not weaken it just to make a command finish: a held approval means the task needs a different prompt or a human decision.
 
-### When to escalate to `--yolo`
+### Posture choice — offer `--yolo` when the task needs it
 
-Use `--yolo` **only** when all of these hold, and never as the default:
+Default to the sandbox. But when the task must write `.git` (commit) or another sandbox-protected path, **ask the user which posture to use** before escalating, stating the tradeoff:
 
-- You created the worktree yourself from trusted local code — never an untrusted PR or fork checkout.
-- The task explicitly needs to write `.git` (commit) or another sandbox-protected path.
-- The workspace contains no credentials or infrastructure you cannot afford to expose.
+- **Sandboxed:** `--disable-approval` — no prompts, sandbox on, `.git` read-only.
+- **Trusted worktree (`--yolo`):** removes approval and sandbox, trusts the workspace and loads its `AGENTS.md`, rules and skills. The user chooses this explicitly; never apply it silently, and never on a PR/fork checkout or a machine with real credentials.
 
-`--yolo` removes both approval and sandbox and trusts the workspace, loading its `AGENTS.md`, rules and skills. `--disable-sandbox` is a separate, narrower escape hatch: it keeps approvals but removes file confinement and forces full network egress. Prefer `--disable-approval`.
+If the user asks for `--yolo` up front, honor it when the worktree is theirs and disposable, and record the choice in the run notes. `--disable-sandbox` is a separate, narrower escape hatch: it keeps approvals but removes file confinement and forces full network egress — prefer not to use it.
 
 ## Resume
 
