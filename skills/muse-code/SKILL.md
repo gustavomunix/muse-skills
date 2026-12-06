@@ -1,6 +1,6 @@
 ---
 name: muse-code
-description: Use when a single, bounded code task should be delegated to Muse Code with `muse exec` from any coding agent's shell — implement, review or debug in a disposable git worktree. Covers the subscription-vs-pay-as-you-go routing (subscription works only through the Muse CLI; PAYG works in any harness), verified CLI flags, session resume, `--yolo` safety, and `muse export` auditing. Do not use for large multi-item jobs (use `muse-orchestration`).
+description: Use when a single, bounded code task should be delegated to Muse Code with `muse exec` from any coding agent's shell — implement, review or debug in a disposable git worktree. Covers subscription-vs-pay-as-you-go routing (subscription works only through the Muse CLI; PAYG works in any harness), verified CLI flags, session resume, sandbox and approval posture, and `muse export` auditing. Do not use for large multi-item jobs (use `muse-orchestration`).
 ---
 
 # Muse Code via shell
@@ -45,12 +45,14 @@ Decide before writing any command. The two modes reach the model through differe
 Write the prompt to a file so it stays reviewable and resumable:
 
 ```bash
-muse exec --yolo --model <verified-model-id> \
+muse exec --disable-approval --model <verified-model-id> \
   --reasoning-effort medium --max-model-steps 80 \
   --contributor-mode off --json --prompt-file "$RUN_DIR/task.md" \
   > "$RUN_DIR/run.jsonl" 2> "$RUN_DIR/run.err"
 echo "exit=$?"
 ```
+
+`--disable-approval` skips approval prompts but keeps the OS sandbox. Start every task this way; escalate only as described below.
 
 | Knob | Use |
 |---|---|
@@ -61,12 +63,22 @@ echo "exit=$?"
 | `--json` | JSONL event log; read it only when something fails |
 | `--prompt-file` | keeps the exact prompt on disk for resume and audit |
 
-Guardrail alternatives to `--yolo`: `--disable-approval` skips approvals but keeps the sandbox; `--disable-sandbox` keeps approvals but removes file confinement and forces full network egress. A headless run cannot answer approval prompts, so pick the posture before starting.
+A headless run cannot answer approval prompts, so pick the posture before starting. Do not weaken it just to make a command finish: a held approval means the task needs a different prompt or a human decision.
+
+### When to escalate to `--yolo`
+
+Use `--yolo` **only** when all of these hold, and never as the default:
+
+- You created the worktree yourself from trusted local code — never an untrusted PR or fork checkout.
+- The task explicitly needs to write `.git` (commit) or another sandbox-protected path.
+- The workspace contains no credentials or infrastructure you cannot afford to expose.
+
+`--yolo` removes both approval and sandbox and trusts the workspace, loading its `AGENTS.md`, rules and skills. `--disable-sandbox` is a separate, narrower escape hatch: it keeps approvals but removes file confinement and forces full network egress. Prefer `--disable-approval`.
 
 ## Resume
 
 ```bash
-muse exec --yolo --session-id "$UUID" --prompt-file "$RUN_DIR/fix.md" ...
+muse exec --disable-approval --session-id "$UUID" --prompt-file "$RUN_DIR/fix.md" ...
 ```
 
 Same UUID, same working directory. Get the UUID from the first run or from `muse sessions`. A workspace mismatch is refused unless you pass `--allow-workspace-switch`. `muse resume` opens the interactive UI; it is not a headless surface.

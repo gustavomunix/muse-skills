@@ -39,7 +39,7 @@ See [`skills/muse-code/references/harness-and-billing.md`](skills/muse-code/refe
 - Check real model IDs with `muse exec --list-models` before writing a command.
 - Check allowance with `muse usage`; pin `--contributor-mode off` on headless runs for reproducibility.
 
-Both skills run Muse in `--yolo` mode inside disposable git worktrees. `--yolo` disables approval and sandbox — never point it at a workspace you cannot afford to have modified.
+Both skills start headless runs with `--disable-approval` (no prompts, sandbox kept) inside disposable git worktrees. `--yolo` is an explicit exception only when an agent must write `.git`; it removes approval and sandbox and trusts the workspace, so never point it at a workspace you cannot afford to have modified.
 
 ## Contents
 
