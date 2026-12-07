@@ -32,6 +32,8 @@ A Muse Code subscription works **only through the `muse` CLI** — the key conne
 
 See [`skills/muse-code/references/harness-and-billing.md`](skills/muse-code/references/harness-and-billing.md) for the exact OpenCode/Codex/Claude Code provider configs, protocol surfaces and guardrails.
 
+Prefer MCP tools when the harness has them: the execution server lives at [`gustavomunix/muse-mcp`](https://github.com/gustavomunix/muse-mcp) (these skills decide *when* to delegate; the server executes). Install once per machine — `opencode mcp add --global muse -- node <checkout>/dist/index.js` — and the agent uses `muse_exec` et al. instead of raw shell.
+
 ## Requirements
 
 - The `muse` CLI on `PATH` (`muse --version`).
