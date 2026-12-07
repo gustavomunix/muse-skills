@@ -7,6 +7,8 @@ description: Use when a single, bounded code task should be delegated to Muse Co
 
 Delegate one verifiable task to a Muse agent with `muse exec`. You still decide what "done" means, and you still run the project's own checks.
 
+**MCP tools first:** if this harness exposes a `muse` MCP server (`muse_exec`, `muse_status`, `muse_resume`, `muse_export`), use its tools instead of the shell commands below — same behavior with structured results. Fall back to shell when the tools are absent.
+
 **Announce:** "Using muse-code to delegate this task to Muse."
 
 ## Which billing mode is active?

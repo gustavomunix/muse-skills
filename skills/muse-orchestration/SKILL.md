@@ -90,6 +90,8 @@ Per task the driver does: brief extraction → implementer (TDD, commits) → **
 |---|---|
 | headless run | `muse exec --prompt-file <f>` |
 | exact model / effort | `--model <id>` / `--reasoning-effort low…max\|ultra` |
+| which model (`MUSE_MODEL`, default `muse-spark-1.3`) | standard IDs by default; `-contributor` variants let Meta use the run content for training — set `MUSE_MODEL` explicitly (e.g. `muse-spark-1.3-contributor`) to use one |
+| contributor mode (`MUSE_CONTRIBUTOR_MODE`, default `off`) | the driver pins `--contributor-mode` on every run for reproducibility |
 | no prompts, no sandbox (trusted disposable worktree) | `--yolo` (or `--disable-approval` keeping the sandbox) |
 | no subagents | `-c agents.execution_capacity=1` |
 | cap a stuck run | `--max-model-steps N` |
