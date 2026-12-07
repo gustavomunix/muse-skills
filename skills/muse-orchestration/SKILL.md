@@ -30,6 +30,8 @@ export RUN_DIR=$REPO/.superpowers/sdd/$RUN        # git-ignored workspace (ledge
 export PLAN_REL=docs/superpowers/plans/$RUN.md    # plan path relative to repo root
 export WT_ROOT=$REPO/.muse/worktrees              # must be git-ignored (.git/info/exclude)
 cp -r ~/.agents/skills/muse-orchestration/{scripts,templates} $RUN_DIR/   # pin the tooling for this run
+cp $RUN_DIR/templates/profile.env.example $RUN_DIR/profile.env  # standard profile: adjust, then:
+source "$RUN_DIR/profile.env"   # every lot inherits MUSE_MODEL / MUSE_MODE / MUSE_CONTRIBUTOR_MODE
 ```
 - Integration branch: `git branch feat/$RUN main && git worktree add $WT_ROOT/$RUN feat/$RUN`.
 - Baseline: build + full suite on the integration branch; record in the ledger. A red baseline is the user's call.
@@ -109,6 +111,6 @@ Exit code 0 means the turn ended, not that the work is right — gate on your ow
 - `scripts/lote.sh` — the per-task loop for one lot (plan mode or findings mode).
 - `scripts/onda.sh` — run lots in parallel with a concurrency cap.
 - `scripts/brief.sh`, `scripts/review-package.sh` — task brief extraction and review diff package.
-- `templates/` — recon, implementer, reviewer, fix, re-review, fix-implementer prompts.
+- `templates/` — recon, implementer, reviewer, fix, re-review, fix-implementer prompts, `profile.env.example` (standard env profile).
 - `references/muse-cli.md` — Muse CLI and agent-definition reference.
 - `references/lessons.md` — what went right/wrong in the first run and the fixes baked into this skill.

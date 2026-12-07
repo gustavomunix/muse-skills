@@ -11,6 +11,8 @@ set -uo pipefail
 : "${RUN_DIR:?set RUN_DIR}"
 id=$1; wd=$2; pf=$3; steps=${4:-250}; effort=${5:-high}
 SESSION_ID=${SESSION_ID:-}; MODEL=${MUSE_MODEL:-muse-spark-1.3}; MODE=${MUSE_MODE:---disable-approval}; CONTRIBUTOR=${MUSE_CONTRIBUTOR_MODE:-off}
+case "$MODE" in --yolo|--disable-approval) ;; *) echo "muse-run.sh: bad MUSE_MODE=$MODE (want --yolo or --disable-approval)" >&2; exit 2;; esac
+case "$CONTRIBUTOR" in on|off) ;; *) echo "muse-run.sh: bad MUSE_CONTRIBUTOR_MODE=$CONTRIBUTOR (want on or off)" >&2; exit 2;; esac
 mkdir -p "$RUN_DIR/logs"; log=$RUN_DIR/logs/$id
 cd "$wd" || exit 2
 echo "$(date -Is) START $id model=$MODEL effort=$effort steps=$steps wd=$wd" >> "$RUN_DIR/logs/runs.log"
