@@ -92,7 +92,7 @@ Per task the driver does: brief extraction → implementer (TDD, commits) → **
 | exact model / effort | `--model <id>` / `--reasoning-effort low…max\|ultra` |
 | which model (`MUSE_MODEL`, default `muse-spark-1.3`) | standard IDs by default; `-contributor` variants let Meta use the run content for training — set `MUSE_MODEL` explicitly (e.g. `muse-spark-1.3-contributor`) to use one |
 | contributor mode (`MUSE_CONTRIBUTOR_MODE`, default `off`) | the driver pins `--contributor-mode` on every run for reproducibility |
-| no prompts, no sandbox (trusted disposable worktree) | `--yolo` (or `--disable-approval` keeping the sandbox) |
+| approval posture (`MUSE_MODE`, default `--disable-approval`) | sandbox kept by default; `--yolo` (no approval, no sandbox) when agents must commit in their worktrees — disposable worktrees only |
 | no subagents | `-c agents.execution_capacity=1` |
 | cap a stuck run | `--max-model-steps N` |
 | machine-readable audit log | `--json` (JSONL events on stdout) |

@@ -5,11 +5,12 @@
 #      MUSE_MODEL (default muse-spark-1.3). -contributor variants (e.g. muse-spark-1.3-contributor)
 #        let Meta use the run content for training -- pick one explicitly if you want it.
 #      MUSE_CONTRIBUTOR_MODE (default off) -> --contributor-mode for the run,
-#      DEVSHELL (e.g. "nix develop /repo -c"), MUSE_MODE (default --yolo; or "--disable-approval")
+#      DEVSHELL (e.g. "nix develop /repo -c"),
+#      MUSE_MODE (default --disable-approval, sandbox kept; --yolo when agents must commit)
 set -uo pipefail
 : "${RUN_DIR:?set RUN_DIR}"
 id=$1; wd=$2; pf=$3; steps=${4:-250}; effort=${5:-high}
-SESSION_ID=${SESSION_ID:-}; MODEL=${MUSE_MODEL:-muse-spark-1.3}; MODE=${MUSE_MODE:---yolo}; CONTRIBUTOR=${MUSE_CONTRIBUTOR_MODE:-off}
+SESSION_ID=${SESSION_ID:-}; MODEL=${MUSE_MODEL:-muse-spark-1.3}; MODE=${MUSE_MODE:---disable-approval}; CONTRIBUTOR=${MUSE_CONTRIBUTOR_MODE:-off}
 mkdir -p "$RUN_DIR/logs"; log=$RUN_DIR/logs/$id
 cd "$wd" || exit 2
 echo "$(date -Is) START $id model=$MODEL effort=$effort steps=$steps wd=$wd" >> "$RUN_DIR/logs/runs.log"
